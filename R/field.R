@@ -16,7 +16,7 @@
 pathverse_set_field <- function(type, value) {
   paste(
     # fmt: skip
-    sprintf("var el = document.querySelector('input[type=\"%s\"].bc-input-field');", type),
+    sprintf("var el = document.querySelector('input[type=\"%s\"]');", type),
     "var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;",
     sprintf("nativeSetter.call(el, '%s');", value),
     "el.dispatchEvent(new Event('input', {bubbles: true}));"

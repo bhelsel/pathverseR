@@ -61,3 +61,33 @@ pathverse_download_lessons_completed <- function(username, password, study_numbe
   file.rename(downloaded_file, file.path(outdir, filename))
   return(file.path(outdir, filename))
 }
+
+
+# pathverse_switch_dropdown(session, "selected_study_metric_type", "moduleMetrics")
+# pathverse_switch_dropdown(session, "#selected_study_metric_type #selected_study", study_number)
+# #selected_study
+
+# cmd <- "
+#   var selects = document.querySelectorAll('#selected_study');
+#   var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
+#   selects.forEach(function(sel) {
+#     nativeSetter.call(sel, '583');
+#     sel.dispatchEvent(new Event('change', { bubbles: true }));
+#   });
+#   selects.length + ' selects updated';
+# "
+# session$Runtime$evaluate(cmd)
+
+# cmd <- "
+#   var selects = document.querySelectorAll('#selected_study.participant-select');
+#   var option = Array.from(sel.options).find(o => o.text === 'leapidstudy+1002@gmail.com');
+#   var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
+#   selects.forEach(function(sel) {
+#     nativeSetter.call(sel, option.value);
+#     sel.dispatchEvent(new Event('change', { bubbles: true }));
+#   });
+#   selects.length + ' selects updated';
+# "
+# session$Runtime$evaluate(cmd)
+
+# pathverse_click_button(session, text = "Download")
